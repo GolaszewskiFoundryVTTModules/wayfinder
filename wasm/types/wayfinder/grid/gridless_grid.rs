@@ -4,7 +4,7 @@ use crate::{
         foundry::TokenShapeType,
         wayfinder::{
             ElevatedPoint, FogManager, GridMeasurePathResult, GridOffset3D, Point, RegionManager, TokenDocument,
-            TokenMovementWaypoint, TokenSquareShape, WallManager, node::GridlessNode,
+            TokenManager, TokenMovementWaypoint, TokenSquareShape, WallManager, node::GridlessNode,
         },
     },
 };
@@ -27,6 +27,7 @@ impl BaseGrid<GridlessNode, TokenSquareShape> for GridlessGrid {
         _fog_manager: Option<&FogManager>,
         _region_manager: &RegionManager,
         _wall_manager: &WallManager,
+        _token_manager: &TokenManager,
     ) -> Option<(GridlessNode, Decimal)> {
         None
     }
@@ -157,6 +158,7 @@ impl AStar<GridlessNode, TokenSquareShape> for GridlessGrid {
         _fog_manager: Option<&FogManager>,
         _region_manager: &RegionManager,
         _wall_manager: &WallManager,
+        _token_manager: &TokenManager,
         _grid_measure_path_result: &GridMeasurePathResult,
     ) -> Vec<TokenMovementWaypoint> {
         Vec::new()

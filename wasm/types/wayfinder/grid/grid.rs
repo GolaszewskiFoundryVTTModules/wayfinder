@@ -8,7 +8,7 @@ use crate::{
             grid::{JsGridlessGrid, JsHexagonalGrid, JsSquareGrid},
         },
         wayfinder::{
-            ElevatedPoint, FogManager, GridMeasurePathResult, GridOffset3D, RegionManager, TokenDocument,
+            ElevatedPoint, FogManager, GridMeasurePathResult, GridOffset3D, RegionManager, TokenDocument, TokenManager,
             TokenMovementWaypoint, WallManager,
             grid::{GridlessGrid, HexagonalGrid, SquareGrid},
         },
@@ -113,6 +113,7 @@ impl Grid {
         fog_manager: Option<&FogManager>,
         region_manager: &RegionManager,
         wall_manager: &WallManager,
+        token_manager: &TokenManager,
         grid_measure_path_result: &GridMeasurePathResult,
     ) -> Vec<TokenMovementWaypoint> {
         match self {
@@ -124,6 +125,7 @@ impl Grid {
                 fog_manager,
                 region_manager,
                 wall_manager,
+                token_manager,
                 grid_measure_path_result,
             ),
             Grid::Square(square_grid) => square_grid.find_path(
@@ -134,6 +136,7 @@ impl Grid {
                 fog_manager,
                 region_manager,
                 wall_manager,
+                token_manager,
                 grid_measure_path_result,
             ),
             Grid::Hexagonal(hexagonal_grid) => hexagonal_grid.find_path(
@@ -144,6 +147,7 @@ impl Grid {
                 fog_manager,
                 region_manager,
                 wall_manager,
+                token_manager,
                 grid_measure_path_result,
             ),
         }

@@ -8,11 +8,11 @@ use crate::{
                 JsPartialTokenMovementWaypoint, JsRegionDocument, JsTokenDocument, JsTokenMovementWaypoint,
                 JsWallDocument,
             },
-            grid::{JsGridMeasurePathResult, JsGridOffset2D},
+            grid::{JsGridMeasurePathResult, JsGridOffset2D, JsGridOffset3D},
         },
         wayfinder::{
-            FogManager, GridMeasurePathResult, PartialTokenMovementWaypoint, RegionManager, TokenDocument,
-            TokenMovementWaypoint, WallManager, grid::Grid,
+            FogManager, GridMeasurePathResult, GridOffset3D, PartialTokenMovementWaypoint, RegionManager,
+            TokenDocument, TokenManager, TokenMovementWaypoint, WallManager, grid::Grid,
         },
     },
 };
@@ -103,8 +103,11 @@ impl Wayfinder {
         waypoints: Vec<JsPartialTokenMovementWaypoint>,
         use_exploration: bool,
         grid_measure_path_result: JsGridMeasurePathResult,
+        blocked_offsets: Vec<JsGridOffset3D>,
     ) -> JsValue {
         let token_document: TokenDocument = token_document.into();
+        let token_manager =
+            TokenManager::new(blocked_offsets.into_iter().map(GridOffset3D::from).collect(), token_document.depth);
         let waypoints: Vec<PartialTokenMovementWaypoint> =
             waypoints.into_iter().map(PartialTokenMovementWaypoint::from).collect();
         let grid_measure_path_result: GridMeasurePathResult = grid_measure_path_result.into();
@@ -124,6 +127,7 @@ impl Wayfinder {
             if use_exploration { Some(&self.fog_manager) } else { None },
             &self.region_manager,
             &self.wall_manager,
+            &token_manager,
             &grid_measure_path_result,
         );
 

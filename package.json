@@ -11,7 +11,8 @@
         "changelog:release": "changelog --format markdownlint --release",
         "configure": "node ./build/configure.ts",
         "launch": "node ./build/launch.ts",
-        "link": "node ./build/link.ts"
+        "link": "node ./build/link.ts",
+        "package": "wasm-pack build && vite build && node ./build/package.ts"
     },
     "keywords": [],
     "author": "",

@@ -2,7 +2,8 @@ use crate::{
     exports::CancellationToken,
     traits::{BaseGrid, Node, TokenShape},
     types::wayfinder::{
-        FogManager, GridMeasurePathResult, RegionManager, TokenDocument, TokenMovementWaypoint, WallManager,
+        FogManager, GridMeasurePathResult, RegionManager, TokenDocument, TokenManager, TokenMovementWaypoint,
+        WallManager,
     },
 };
 use geo::Rect;
@@ -17,6 +18,7 @@ pub trait AStar<N: Node + Eq, T: TokenShape>: BaseGrid<N, T> {
         fog_manager: Option<&FogManager>,
         region_manager: &RegionManager,
         wall_manager: &WallManager,
+        token_manager: &TokenManager,
         grid_measure_path_result: &GridMeasurePathResult,
     ) -> Vec<TokenMovementWaypoint>;
 }

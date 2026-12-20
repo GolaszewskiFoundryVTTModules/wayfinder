@@ -1,6 +1,7 @@
 build/wayfinder.json
 dist/
 node_modules/
+package/
 pkg/
 target/
 wayfinder.lock

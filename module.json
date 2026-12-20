@@ -2,7 +2,7 @@
     "id": "wayfinder",
     "title": "Wayfinder",
     "description": "A wayfinder for your everyday needs! It let's you navigate treacherous paths and plan the shortest route to your destination.",
-    "version": "14.0.0",
+    "version": "14.1.3.1",
     "compatibility": {
         "minimum": "14",
         "verified": "14",
@@ -32,11 +32,9 @@
             }
         ]
     },
-    "url": "https://github.com/7H3LaughingMan/wayfinder",
-    "manifest": "",
-    "download": "",
+    "url": "https://github.com/GolaszewskiFoundryVTTModules/wayfinder",
     "license": "https://github.com/7H3LaughingMan/wayfinder/blob/main/LICENSE.md",
-    "readme": "https://github.com/7H3LaughingMan/wayfinder/blob/main/README.md",
-    "bugs": "https://github.com/7H3LaughingMan/wayfinder/issues",
+    "readme": "https://github.com/GolaszewskiFoundryVTTModules/wayfinder/blob/table/README.md",
+    "bugs": "https://github.com/GolaszewskiFoundryVTTModules/wayfinder/issues",
     "changelog": "https://github.com/7H3LaughingMan/wayfinder/blob/main/CHANGELOG.md"
 }

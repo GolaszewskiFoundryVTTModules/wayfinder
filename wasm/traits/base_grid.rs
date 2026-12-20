@@ -2,7 +2,7 @@ use crate::{
     traits::{Node, TokenShape},
     types::{
         foundry::TokenShapeType,
-        wayfinder::{ElevatedPoint, FogManager, GridOffset3D, RegionManager, WallManager},
+        wayfinder::{ElevatedPoint, FogManager, GridOffset3D, RegionManager, TokenManager, WallManager},
     },
 };
 use rust_decimal::Decimal;
@@ -17,6 +17,7 @@ pub trait BaseGrid<N: Node, T: TokenShape> {
         fog_manager: Option<&FogManager>,
         region_manager: &RegionManager,
         wall_manager: &WallManager,
+        token_manager: &TokenManager,
     ) -> Option<(N, Decimal)>;
     fn convert_node_to_offset(&self, node: N) -> GridOffset3D;
     fn convert_offset_to_node(&self, offset: GridOffset3D) -> N;

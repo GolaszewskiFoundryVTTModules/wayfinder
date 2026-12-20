@@ -10,6 +10,16 @@
             "fogExploration": {
                 "name": "Fog Exploration Restriction",
                 "hint": "When enabled Wayfinder will be limited to only parts of the map that have been explored."
+            },
+            "blockHostileTokens": {
+                "name": "Hostile Tokens Block Paths",
+                "hint": "When enabled the path of a dragged Token goes around the spaces of hostile Tokens that the dragging user can see. Defeated Tokens do not block, and unconscious ones only block when they are larger than the dragged Token. To plan a path through enemies, e.g. to Tumble Through them, hold the Ignore Hostile Tokens key while dragging."
+            }
+        },
+        "keybindings": {
+            "ignoreHostileTokens": {
+                "name": "Ignore Hostile Tokens",
+                "hint": "Hold while dragging a Token to let its path go through the spaces of hostile Tokens, e.g. to Tumble Through them."
             }
         }
     }

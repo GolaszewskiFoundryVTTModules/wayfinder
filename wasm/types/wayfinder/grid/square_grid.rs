@@ -5,7 +5,8 @@ use crate::{
         foundry::{GridDiagonalRule, TokenShapeType},
         wayfinder::{
             ElevatedPoint, ElevationRange, FogManager, GridMeasurePathResult, GridOffset2D, GridOffset3D, Point,
-            RegionManager, TokenDocument, TokenMovementWaypoint, TokenSquareShape, WallManager, node::SquareNode,
+            RegionManager, TokenDocument, TokenManager, TokenMovementWaypoint, TokenSquareShape, WallManager,
+            node::SquareNode,
         },
     },
 };
@@ -76,6 +77,7 @@ impl BaseGrid<SquareNode, TokenSquareShape> for SquareGrid {
         fog_manager: Option<&FogManager>,
         _region_manager: &RegionManager,
         wall_manager: &WallManager,
+        token_manager: &TokenManager,
     ) -> Option<(SquareNode, Decimal)> {
         let path = self.get_direct_path(vec![from, to]);
         if path.len() <= 1 {
@@ -104,6 +106,12 @@ impl BaseGrid<SquareNode, TokenSquareShape> for SquareGrid {
                     .collect(),
                 level,
             ) {
+                return None;
+            }
+
+            if token_manager
+                .check_collisions(self.get_occupied_grid_space_offsets(self.convert_node_to_offset(n1), token_shape))
+            {
                 return None;
             }
 
@@ -708,6 +716,7 @@ impl AStar<SquareNode, TokenSquareShape> for SquareGrid {
         fog_manager: Option<&FogManager>,
         region_manager: &RegionManager,
         wall_manager: &WallManager,
+        token_manager: &TokenManager,
         grid_measure_path_result: &GridMeasurePathResult,
     ) -> Vec<TokenMovementWaypoint> {
         if waypoints.len() <= 1 {
@@ -727,6 +736,13 @@ impl AStar<SquareNode, TokenSquareShape> for SquareGrid {
             }
 
             let end_node = self.get_node(end_waypoint.create_elevated_point(), &token_shape);
+            // A destination inside a blocking token is unreachable, like one the search cannot find a path to
+            if token_manager.check_collisions(
+                self.get_occupied_grid_space_offsets(self.convert_node_to_offset(end_node), &token_shape),
+            ) {
+                break;
+            }
+
             let elevation_range: ElevationRange<i32> =
                 ElevationRange::new(start_node.k.min(end_node.k), start_node.k.max(end_node.k));
 
@@ -742,6 +758,7 @@ impl AStar<SquareNode, TokenSquareShape> for SquareGrid {
                             fog_manager,
                             region_manager,
                             wall_manager,
+                            token_manager,
                         )
                         .into_iter()
                         .chain(self.get_adjacent_nodes(*node).into_iter().sorted_by_key(|(successor, _cost)| {
@@ -775,6 +792,14 @@ impl AStar<SquareNode, TokenSquareShape> for SquareGrid {
                                     )
                                     .collect(),
                                 &start_waypoint.level,
+                            )
+                        })
+                        .filter(|(successor, _cost)| {
+                            !token_manager.check_collisions(
+                                self.get_occupied_grid_space_offsets(
+                                    self.convert_node_to_offset(*successor),
+                                    &token_shape,
+                                ),
                             )
                         })
                         .collect(),
